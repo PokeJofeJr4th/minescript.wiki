@@ -14,3 +14,4 @@ cargo run -- <path> <namespace>
 * [Simple Types](https://github.com/PokeJofeJr4th/minescript/wiki/simple-types)
 * [Variables](https://github.com/PokeJofeJr4th/minescript/wiki/variables)
 * [Arrays and Objects](https://github.com/PokeJofeJr4th/minescript/wiki/arrays-and-objects)
+* [Macros](https://github.com/PokeJofeJr4th/minescript/wiki/macros)
