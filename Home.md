@@ -11,4 +11,6 @@ cargo run -- <path> <namespace>
 `path` is the relative path to your source file relative to the project root. `namespace` is the name of your project. The datapack will be placed in a folder with that name.
 
 ### Important Sections
-this wiki is still under construction
+* [Simple Types](https://github.com/PokeJofeJr4th/minescript/wiki/simple-types)
+* [Variables](https://github.com/PokeJofeJr4th/minescript/wiki/variables)
+* [Arrays and Objects](https://github.com/PokeJofeJr4th/minescript/wiki/arrays-and-objects)
