@@ -88,7 +88,7 @@ The effect macro simply compiles down to a single command. The macro object form
 ### Selector
 *default:* `@s`
 
-The selector determines which entity(ies) the effect is given to
+The selector determines which entity(ies) the effect is given to.
 
 ### Duration
 *default:* `infinite`
@@ -98,7 +98,13 @@ The duration of the effect in seconds. It also allows an identifier or string fo
 ### Level
 *default:* `1`
 
-The level of the effect
+The level of the effect.
+
+### Short Form
+```
+@effect strength
+```
+The effect object can also be omitted. If invoked in this form, the argument is treated as a potion name and the rest of the default values are used.
 
 ## Function
 ```
