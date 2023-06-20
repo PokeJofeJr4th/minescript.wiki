@@ -1,0 +1,96 @@
+Macros are a very important feature of Minescript, as they interface with the templates that are used to reduce boilerplate. A macro is invoked with an `@` sign and its name, and takes one syntax element, often an [object](https://github.com/PokeJofeJr4th/minescript/arrays-and-objects). Each macro does something different, described below.
+
+## Item
+
+```
+@item {
+    base: bread,
+    name: "My Custom Item"
+}
+```
+
+The item macro uses a object with many optional properties. The only two required fields are the base, which is the Minecraft item underlying the custom item, and the name. This version of the item macro only generates a give function, but the optional properties make it more powerful.
+
+### Nbt
+
+This option adds nbt data to the item when it is given and checked for. This can include customModelData or other tags.
+
+### On_consume
+
+This option adds an effect that happens when the item is consumed. If the corresponding value is a string, it runs that function when it's consumed. If the value compiles to a list of commands, it runs those commands when the item is consumed. This option only applies to items that trigger the [consume_item](https://minecraft.fandom.com/wiki/Advancement/JSON_format#minecraft:consume_item) advancement trigger.
+
+> #### Under the Hood
+> This option, as well as `while_using` below, creates an advancement that is triggered by the relevant player action. The reward for the advancement is a function that contains the provided code as well as a command to revoke the trigger advancement.
+
+### On_use
+
+This option adds an effect that happens when the item is used. This follows the same rules as `on_consume` but applies to items that trigger a `minecraft:used` [scoreboard objective](https://minecraft.fandom.com/wiki/Statistics#Statistic_types_and_names) when they're used.
+
+> #### Under the Hood
+> This option creates a scoreboard objective that increments by 1 every time a player uses the base item and tags all players that are holding the custom item. Every tick, the game runs the provided code for any player who is holding the custom item and has used the base item, then resets both the score and tag.
+
+### While_using
+
+This option adds an effect that is continuously run while the item is being used. This follows the same rules as `on_consume` but applies to items that trigger the [using_item](https://minecraft.fandom.com/wiki/Advancement/JSON_format#minecraft:using_item) advancement trigger.
+
+### Recipe
+
+```
+recipe: {
+    pattern: [
+       "ooo"
+       " l "
+       " l "
+    ],
+    key: {
+        l: stick,
+        o: string
+    }
+}
+```
+This option creates a crafting recipe for the custom item. In the crafting table, it looks like it results in a recipe book, but the datapack replaces the item as soon as it's crafted. Currently, only shaped crafting recipes are supported.
+
+> #### Under the Hood
+> This option creates three files. First, the recipe contains the pattern and key, and states that the result is a recipe book. Next, an advancement is created that triggers when the recipe unlocks and gives a function as a reward. Finally, the function revokes both the recipe and advancement and replaces the recipe book with the actual item.
+
+## Effect
+
+The effect macro simply compiles down to a single command. The macro object format allows for optional values.
+
+```
+@effect {
+     effect: strength
+}
+```
+
+### Selector
+*default:* `@s`
+
+The selector determines which entity(ies) the effect is given to
+
+### Duration
+*default:* `infinite`
+
+The duration of the effect in seconds. It also allows an identifier or string for the `infinite` case.
+
+### Level
+*default:* `1`
+
+The level of the effect
+
+## Function
+```
+@function "give/my_custom_item"
+```
+This macro compiles down to a function call with your project's namespace inserted. The example above would compile to the following command:
+```mcfunction
+function my_datapack:give/my_custom_item
+```
+
+## Raw
+```
+@raw "kill @r"
+
+@raw ["function <NAMESPACE>:give/my_custom_item"; "give @s diamond 64"]
+```
+This macro allows you to do anything that's not covered by the rest of the Minescript system. The only way the compiler changes the commands you place into the string or list is by replacing any occurrences of `<NAMESPACE>` with the namespace of your datapack.
