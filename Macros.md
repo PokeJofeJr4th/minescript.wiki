@@ -53,6 +53,28 @@ This option creates a crafting recipe for the custom item. In the crafting table
 > #### Under the Hood
 > This option creates three files. First, the recipe contains the pattern and key, and states that the result is a recipe book. Next, an advancement is created that triggers when the recipe unlocks and gives a function as a reward. Finally, the function revokes both the recipe and advancement and replaces the recipe book with the actual item.
 
+## Sound
+*alias:* `playsound`
+
+This macro expands into a `/playsound` command. The following is a minimal implementation:
+```
+@sound {
+  sound: "entity.pig.ambient"
+}
+```
+The following implementation contains all of the default values:
+```
+@sound {
+  pos: (~ ~ ~),
+  source: master,
+  target: @e,
+  volume: 1,
+  pitch: 1,
+  min_volume: 0,
+}
+```
+Just like in the game, `volume`, `pitch`, and `min_volume` support floats as well. `min_volume` also has aliases `min-volume` and `minvolume`.
+
 ## Effect
 
 The effect macro simply compiles down to a single command. The macro object format allows for optional values.
