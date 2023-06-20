@@ -73,7 +73,7 @@ The following implementation contains all of the default values:
   min_volume: 0,
 }
 ```
-Just like in the game, `volume`, `pitch`, and `min_volume` support floats as well. `min_volume` also has aliases `min-volume` and `minvolume`.
+Just like in the game, `volume`, `pitch`, and `min_volume` (*alias `minvolume`*) support floats as well.
 
 ## Effect
 
