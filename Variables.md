@@ -44,7 +44,7 @@ It can also compile some specific examples:
 x %= 2
 ```
 to multiple commands:
-```
+```mcfunction
 scoreboard players set % dummy 2
 scoreboard players operation %x dummy %= % dummy
 ```
