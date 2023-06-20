@@ -10,6 +10,11 @@ cargo run -- <path> <namespace>
 ```
 `path` is the relative path to your source file relative to the project root. `namespace` is the name of your project. The datapack will be placed in a folder with that name.
 
+If you have a binary, you can use the following syntax instead:
+```
+minescript <path> <namespace>
+```
+
 ### Important Sections
 * [Simple Types](https://github.com/PokeJofeJr4th/minescript/wiki/simple-types)
 * [Variables](https://github.com/PokeJofeJr4th/minescript/wiki/variables)
