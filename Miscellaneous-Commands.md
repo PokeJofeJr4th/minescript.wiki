@@ -51,7 +51,7 @@ A selector displays the name of the entity. If a colon is used instead after the
 tellraw @a [["hello world", bold, italic]]
 ```
 
-Displays text with the provided modifiers. Only one string should be in the list. The following modifiers are allowed:
+Displays text with the provided modifiers. Only one top-level object should be in the list. This could be any component. The following modifiers are allowed:
 
 * `bold`
 * `italic`
