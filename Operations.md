@@ -10,6 +10,7 @@ The left side has four possible states:
 * Identifier with Colon -- `x:score`
 * Selector -- `@s`
 * Selector with Colon -- `@s:score`
+* Selector with Double Colon -- `@s::level`
 
 Most applications of operations only permit the identifier case. The main application for the other cases is [variables](https://github.com/PokeJofeJr4th/minescript/wiki/variables).
 
@@ -18,6 +19,7 @@ Most applications of operations only permit the identifier case. The main applic
 The following list contains the characters used to invoke operations and the cases in which they are used.
 
 * `:` -- [key-value pair](https://github.com/PokeJofeJr4th/minescript/wiki/arrays-and-objects)
+* `::` -- [experience](https://github.com/PokeJofeJr4th/minescript/wiki/variables)
 * `.` -- unused
 * `=` -- [equality check](https://github.com/PokeJofeJr4th/minescript/wiki/control-flow), [value assignment](https://github.com/PokeJofeJr4th/minescript/wiki/variables)
 * `<` -- less than
