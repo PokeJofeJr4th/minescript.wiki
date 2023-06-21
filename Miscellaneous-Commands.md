@@ -48,13 +48,19 @@ A selector displays the name of the entity. If a colon is used instead after the
 ### Rich Text
 
 ```
-tellraw @a [["hello world", bold, italic]]
+tellraw @a [["hello world", bold, italic, color:"red"]]
 ```
 
-Displays text with the provided modifiers. Only one top-level object should be in the list. This could be any component. The following modifiers are allowed:
+Displays text with the provided modifiers. Only one top-level object should be in the list. This could be any component. The following simple identifier modifiers are allowed:
 
 * `bold`
 * `italic`
 * `underlined` (alias `underline`)
 * `strikethrough`
 * `obfuscated` (alias `obfuscate`)
+
+#### Color
+This changes the text color. It can either be a string in the form `#ffffff` or one of the sixteen [chat colors](https://minecraft.fandom.com/wiki/Raw_JSON_text_format#Java_Edition).
+
+#### Font
+This changes the text font. The only values Minecraft responds to are `default`, [`alt`](https://minecraft.fandom.com/wiki/Enchanting_Table#Standard_Galactic_Alphabet), and [`illageralt`](https://minecraft.fandom.com/wiki/Illager#Rune)
