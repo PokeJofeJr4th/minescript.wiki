@@ -20,3 +20,41 @@ tp @s (^1 ^2 ^1)
 tp @s (~, 255, ~)
 ```
 Internally, the compiler expects an array of three coordinates. Since it ignores most whitespace, it cannot differentiate between `~255` and `~ 255`, so commas or semicolons are recommended in those cases.
+
+## Tellraw
+```
+tellraw @a [...]
+```
+The tellraw command allows text to be sent to any player as if it were a chat message. The second argument is either an array of components or a single non-array component. Each component becomes a segment of text displayed to the player. The components are described below.
+
+### Plain Text
+```
+tellraw @a ["hello world"]
+```
+A string displays plain text to the player.
+
+### Variable
+```
+tellraw @a [x, y:count]
+```
+An identifier displays the value of a variable by the same name. A colon can be used to select both the imaginary player name and objective name.
+
+### Selector
+```
+tellraw @a [@p, @p:score]
+```
+A selector displays the name of the entity. If a colon is used instead after the selector, it displays their scoreboard objective.
+
+### Rich Text
+
+```
+tellraw @a [["hello world", bold, italic]]
+```
+
+Displays text with the provided modifiers. Only one string should be in the list. The following modifiers are allowed:
+
+* `bold`
+* `italic`
+* `underlined` (alias `underline`)
+* `strikethrough`
+* `obfuscated` (alias `obfuscate`)
