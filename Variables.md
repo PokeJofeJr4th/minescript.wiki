@@ -5,6 +5,8 @@ One of the most important ergonomic advantages Minescript has over Minecraft com
 - `identifier:objective` references the specified objective of the specified imaginary player
 - `@s` references the `dummy` objective of the targeted entity
 - `@s:objective` references the specified objective of the targeted entity
+- `@p::lvl` or `@p::level` reference the experience level of the targeted player
+- `@p::xp` or `@p::experience` reference the experience points of the targeted player
 
 When using selectors, be aware that Minecraft requires these selectors to only match one entity.
 
@@ -24,6 +26,8 @@ Some operations don't require a syntax element on the right side.
 - `++` -- add one (increment)
 - `--` -- subtract one (decrement)
 
+### Experience
+Because experience has a low level of support from Minecraft commands, its uses in Minescript are similarly limited. On the right side, it acts just like a variable except it isn't affected by `><`. On the left side, the only operations that can be applied to it are `+`, `-`, `++`, `--`, and `=`.
 
 ### Floats
 Minecraft doesn't normally allow floating-point operations on the scoreboard, but Minescript has a workaround. If you multiply or divide by a decimal number, the compiler will find a fraction close to that decimal and perform a multiplication followed by a division to lead to as close an answer as possible.
