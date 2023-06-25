@@ -1,6 +1,6 @@
 This page encompasses all the fun things normally associated with programming: loops, if statements, and more.
 
-## Boolean Check
+# Boolean Check
 Many control flow elements rely on boolean checks. An important prerequisite for this section is [variables](https://github.com/PokeJofeJr4th/minescript/wiki/variables). Boolean checks are a subset of [operations](https://github.com/PokeJofeJr4th/minescript/wiki/operations), so they can access the same variables and can't have numbers on the left. The following operations are supported:
 
 * `=` -- equal
@@ -33,6 +33,18 @@ execute if score %x dummy matches 1..10 run ...
 execute unless score %y dummy matches 1 run ...
 ```
 
+## Unless
+Just like in commands, minescript allows you to invert boolean checks using the `unless` keyword. Minescript takes care of any double negatives that might show up do to how it handles certain checks.
+
+```
+unless x >= 1 { ... }
+unless x > 1 { ... }
+```
+```
+execute unless score %x dummy matches 1.. run ...
+execute if score %x dummy matches ..1 run ...
+```
+
 ## Loops
 Loops are a powerful tool, but sadly, Minecraft doesn't make them easy to use. Loops can quickly increase the number of commands being run. If this gets too high, it could cause undefined behavior as loops are stopped in the middle of running and intermediate steps to functions are left unfinished.
 
@@ -59,6 +71,9 @@ execute if score %x dummy matches ..10 run function datapack:auxiliary
 ### Do While
 This loop is identical to the while loop, except the condition is not checked the first time the loop body is called.
 
+### (Do) Until
+This loop is identical to the while loop, except the condition is inverted just like in an `unless` statement. There is also a `do` variant that doesn't check the condition the first time the loop is called.
+
 ### For
 This loop only allows the `x in range` format. It initializes the variable and handles the incrementing for you;
 ```
@@ -75,3 +90,18 @@ do while x in 1..10 {
 }
 ```
 > The For Loop doesn't make any guarantees about namespace collisions; If the body of your loop, including function calls and inner loops, has any affect on the variable used in the loop, it could disrupt the loop. If you set the variable of the loop to `_`, the compiler will replace it with a hash unique to your loop.
+
+# Other Checks
+Not all control flow elements use the boolean check. Some use other formats built into minecraft's `execute` command.
+
+## If|Unless Entity
+```
+if @s[type=cow] { ... }
+unless @s[type=cow] { ... }
+```
+
+These compile to simple execute commands:
+```
+execute if entity @s[type=cow] run ...
+execute unless entity @s[type=cow] run ...
+```
