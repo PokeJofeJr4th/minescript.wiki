@@ -1,5 +1,13 @@
 The execution context of a command refers to everything that influences the command's effect other than the command itself. This includes who the command is run `as`, the `@s` selector; the location the command is run, which affects `@p` and `~ ~ ~`; and the direction it is facing, which affects `^ ^ ^`.
 
+## Anchored
+```
+anchored feet { ... }
+anchored eyes { ... }
+```
+
+Changes the execution position to the current entity's eyes or feet.
+
 ## As and At
 ```
 as @r {
@@ -23,3 +31,31 @@ execute as @a at @s run ...
 execute as @a at @s run ...
 ```
 Since commands are often meant to be run both `as` and `at` an entity, Minescript provides a convenient syntax to do so, ensuring no unexpected side effects.
+
+## Facing
+```
+facing @p {
+  ...
+}
+```
+
+Changes the current rotation (used by angular coordinates `^ ^ ^`) to look towards the entity selected.
+
+## Rotated
+```
+rotated @p { ... }
+```
+
+Changes the current rotation to match the direction the entity selected is looking.
+
+## Summon
+```
+summon sheep {
+  ...
+}
+```
+This compiles to an execute command like the following:
+```
+execute summon sheep run ...
+```
+This execute option summons an entity at the current location and changes `@s` to the newly summoned entity.
