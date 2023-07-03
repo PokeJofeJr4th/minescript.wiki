@@ -57,8 +57,9 @@ This option creates a crafting recipe for the custom item. In the crafting table
 
 ```
 @raycast {
-  max: 200,
-  step: 0.2,
+  max: 200
+  step: 0.2
+  each: @raw "particle smoke"
   hit: { ... }
 }
 ```
@@ -72,6 +73,10 @@ The maximum amount of steps the Marker will take. If the marker doesn't encounte
 *alias:* amount
 
 The size of each step the Marker takes. If this is larger, the ray will reach further with fewer commands but will clip through more corners.
+
+### Each
+
+Optional command to run at each step. The example above creates a line of smoke particles.
 
 ### Hit
 *alias:* callback
