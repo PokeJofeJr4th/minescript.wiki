@@ -53,6 +53,31 @@ This option creates a crafting recipe for the custom item. In the crafting table
 > #### Under the Hood
 > This option creates three files. First, the recipe contains the pattern and key, and states that the result is a recipe book. Next, an advancement is created that triggers when the recipe unlocks and gives a function as a reward. Finally, the function revokes both the recipe and advancement and replaces the recipe book with the actual item.
 
+## Raycast
+
+```
+@raycast {
+  max: 200,
+  step: 0.2,
+  hit: { ... }
+}
+```
+
+This macro runs the `hit` commands at the location where the current player's line of sight intersects with any non-air block. Internally, it uses a Marker entity.
+
+### Max
+The maximum amount of steps the Marker will take. If the marker doesn't encounter a solid block before this many steps, it will run the `hit` function as if it hit an invisible sphere.
+
+### Step
+*alias:* amount
+
+The size of each step the Marker takes. If this is larger, the ray will reach further with fewer commands but will clip through more corners.
+
+### Hit
+*alias:* callback
+
+The command(s) to run when the ray hits something. These commmands will be executed `at` the point of contact and `as` the Marker.
+
 ## Sound
 *alias:* `playsound`
 
