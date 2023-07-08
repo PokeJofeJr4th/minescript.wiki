@@ -20,4 +20,4 @@ The parser will assume something is a list even if it has only one element that'
 
 The order that items of an object will be evaluated are not guaranteed, as they are internally represented by a map. The order that items of an array will be evaluated is guaranteed to be the order in which they appear.
 
-> Internally, the compiler uses the same representation for a key-value pair as an [operation](https://github.com/PokeJofeJr4th/minescript/wiki/operations). When deciding if an array can be coerced into an object, the parser makes sure the left side is an identifier and the operation is a colon.
+> Internally, the compiler uses the same representation for a key-value pair as an [operation](../operations). When deciding if an array can be coerced into an object, the parser makes sure the left side is an identifier and the operation is a colon.
