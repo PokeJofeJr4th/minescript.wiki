@@ -1,7 +1,7 @@
 This page encompasses all the fun things normally associated with programming: loops, if statements, and more.
 
 # Boolean Check
-Many control flow elements rely on boolean checks. An important prerequisite for this section is [variables](https://github.com/PokeJofeJr4th/minescript/wiki/variables). Boolean checks are a subset of [operations](https://github.com/PokeJofeJr4th/minescript/wiki/operations), so they can access the same variables and can't have numbers on the left. The following operations are supported:
+Many control flow elements rely on boolean checks. An important prerequisite for this section is [[variables]]. Boolean checks are a subset of [[operations]], so they can access the same variables and can't have numbers on the left. The following operations are supported:
 
 * `=` -- equal
 * `!=` -- not equal
