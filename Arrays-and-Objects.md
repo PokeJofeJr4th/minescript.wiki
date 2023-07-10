@@ -1,13 +1,18 @@
 ## Objects
+
 A pair of curly braces, square braces, or parentheses can contain either a list of statements or a list of key-value pairs. Each statement or pair can, but does not have to, be separated by a comma or semicolon. A colon must be placed between a key and its corresponding value. For example, the following is an object:
+
 ```
 {
     base: carrot_on_a_stick
     name: "my item"
 }
 ```
+
 ## Arrays
+
 and the following is an array:
+
 ```
 {1, 2, "fizz", 4, "buzz"}
 ```

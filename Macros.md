@@ -20,6 +20,7 @@ This option adds nbt data to the item when it is given and checked for. This can
 This option adds an effect that happens when the item is consumed. If the corresponding value is a string, it runs that function when it's consumed. If the value compiles to a list of commands, it runs those commands when the item is consumed. This option only applies to items that trigger the [consume_item](https://minecraft.fandom.com/wiki/Advancement/JSON_format#minecraft:consume_item) advancement trigger.
 
 > #### Under the Hood
+>
 > This option, as well as `while_using` below, creates an advancement that is triggered by the relevant player action. The reward for the advancement is a function that contains the provided code as well as a command to revoke the trigger advancement.
 
 ### On_use
@@ -27,6 +28,7 @@ This option adds an effect that happens when the item is consumed. If the corres
 This option adds an effect that happens when the item is used. This follows the same rules as `on_consume` but applies to items that trigger a `minecraft:used` [scoreboard objective](https://minecraft.fandom.com/wiki/Statistics#Statistic_types_and_names) when they're used.
 
 > #### Under the Hood
+>
 > This option creates a scoreboard objective that increments by 1 every time a player uses the base item and tags all players that are holding the custom item. Every tick, the game runs the provided code for any player who is holding the custom item and has used the base item, then resets both the score and tag.
 
 ### While_using
@@ -48,9 +50,26 @@ recipe: {
     }
 }
 ```
-This option creates a crafting recipe for the custom item. In the crafting table, it looks like it results in a recipe book, but the datapack replaces the item as soon as it's crafted. Currently, only shaped crafting recipes are supported.
+
+This option creates a crafting recipe for the custom item. In the crafting table, it looks like it results in a recipe book, but the datapack replaces the item as soon as it's crafted. The syntax above supports shaped recipes, but you can also include other types:
+
+```
+recipe: @shaped {
+  pattern: [...],
+  key: {...}
+}
+
+recipe: @shapeless [
+  cookie, lapis_lazuli, [melon_seeds, pumpkin_seeds]
+]
+
+recipe: @stonecutter pumpkin
+
+recipe: @smithing [chorus_fruit, diamond]
+```
 
 > #### Under the Hood
+>
 > This option creates three files. First, the recipe contains the pattern and key, and states that the result is a recipe book. Next, an advancement is created that triggers when the recipe unlocks and gives a function as a reward. Finally, the function revokes both the recipe and advancement and replaces the recipe book with the actual item.
 
 ## Raycast
@@ -67,10 +86,12 @@ This option creates a crafting recipe for the custom item. In the crafting table
 This macro runs the `hit` commands at the location where the current player's line of sight intersects with any non-air block. Internally, it uses a Marker entity.
 
 ### Max
+
 The maximum amount of steps the Marker will take. If the marker doesn't encounter a solid block before this many steps, it will run the `hit` function as if it hit an invisible sphere.
 
 ### Step
-*alias:* amount
+
+_alias:_ amount
 
 The size of each step the Marker takes. If this is larger, the ray will reach further with fewer commands but will clip through more corners.
 
@@ -79,20 +100,25 @@ The size of each step the Marker takes. If this is larger, the ray will reach fu
 Optional command to run at each step. The example above creates a line of smoke particles.
 
 ### Hit
-*alias:* callback
+
+_alias:_ callback
 
 The command(s) to run when the ray hits something. These commmands will be executed `at` the point of contact and `as` the Marker.
 
 ## Sound
-*alias:* `playsound`
+
+_alias:_ `playsound`
 
 This macro expands into a `/playsound` command. The following is a minimal implementation:
+
 ```
 @sound {
   sound: "entity.pig.ambient"
 }
 ```
+
 The following implementation contains all of the default values:
+
 ```
 @sound {
   pos: (~ ~ ~),
@@ -103,7 +129,8 @@ The following implementation contains all of the default values:
   min_volume: 0,
 }
 ```
-Just like in the game, `volume`, `pitch`, and `min_volume` (*alias `minvolume`*) support floats as well.
+
+Just like in the game, `volume`, `pitch`, and `min_volume` (_alias `minvolume`_) support floats as well.
 
 ## Effect
 
@@ -116,39 +143,49 @@ The effect macro simply compiles down to a single command. The macro object form
 ```
 
 ### Selector
-*default:* `@s`
+
+_default:_ `@s`
 
 The selector determines which entity(ies) the effect is given to.
 
 ### Duration
-*default:* `infinite`
+
+_default:_ `infinite`
 
 The duration of the effect in seconds. It also allows an identifier or string for the `infinite` case.
 
 ### Level
-*default:* `1`
+
+_default:_ `1`
 
 The level of the effect.
 
 ### Short Form
+
 ```
 @effect strength
 ```
+
 The effect object can also be omitted. If invoked in this form, the argument is treated as a potion name and the rest of the default values are used.
 
 ## Function
+
 ```
 @function "give/my_custom_item"
 ```
+
 This macro compiles down to a function call with your project's namespace inserted. The example above would compile to the following command:
+
 ```mcfunction
 function my_datapack:give/my_custom_item
 ```
 
 ## Raw
+
 ```
 @raw "kill @r"
 
 @raw ["function <NAMESPACE>:give/my_custom_item"; "give @s diamond 64"]
 ```
+
 This macro allows you to do anything that's not covered by the rest of the Minescript system. The only way the compiler changes the commands you place into the string or list is by replacing any occurrences of `<NAMESPACE>` with the namespace of your datapack.
