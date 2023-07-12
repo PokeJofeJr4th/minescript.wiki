@@ -1,5 +1,46 @@
 Macros are a very important feature of Minescript, as they interface with the templates that are used to reduce boilerplate. A macro is invoked with an `@` sign and its name, and takes one syntax element, often an [object](../arrays-and-objects). Each macro does something different, described below.
 
+## Function
+
+```
+@function "give/my_custom_item"
+```
+
+This macro compiles down to a function call with your project's namespace inserted. The example above would compile to the following command:
+
+```mcfunction
+function my_datapack:give/my_custom_item
+```
+
+## Raw
+
+```
+@raw "kill @r"
+
+@raw ["function <NAMESPACE>:give/my_custom_item"; "give @s diamond 64"]
+```
+
+This macro allows you to do anything that's not covered by the rest of the Minescript system. The only way the compiler changes the commands you place into the string or list is by replacing any occurrences of `<NAMESPACE>` with the namespace of your datapack.
+
+## Random
+
+```
+@random flower_type in 10..20
+@rand x in 1
+```
+
+This macro sets the value of the variable name, `flower_type` and `x` in these examples, to a random value in the range. If given a number instead, it will use a lower range bound of 0.
+
+You can also use this macro on the right side of a score operation
+
+```
+@s:score += @rand 1..10
+```
+
+> ##### Under the Hood
+>
+> This macro uses Minecraft's loot table system. It creates a table that can give any value in the range, then spawns that loot deep under the world and stores the result in a variable.
+
 ## Item
 
 ```
@@ -167,25 +208,3 @@ The level of the effect.
 ```
 
 The effect object can also be omitted. If invoked in this form, the argument is treated as a potion name and the rest of the default values are used.
-
-## Function
-
-```
-@function "give/my_custom_item"
-```
-
-This macro compiles down to a function call with your project's namespace inserted. The example above would compile to the following command:
-
-```mcfunction
-function my_datapack:give/my_custom_item
-```
-
-## Raw
-
-```
-@raw "kill @r"
-
-@raw ["function <NAMESPACE>:give/my_custom_item"; "give @s diamond 64"]
-```
-
-This macro allows you to do anything that's not covered by the rest of the Minescript system. The only way the compiler changes the commands you place into the string or list is by replacing any occurrences of `<NAMESPACE>` with the namespace of your datapack.

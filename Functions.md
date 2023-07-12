@@ -48,6 +48,10 @@ schedule function closure/async_12345 24000 append
 weather clear
 ```
 
+> #### Important Note
+>
+> Because of how the `/schedule` command works, asynchronous functions lose all [Execution Context](../Execution-Context) after every `@delay`. You can use tags and scores to try to preserve your desired functionality.
+
 ### Nested Async Functions
 
 When using async functions, it's important to note that nested async functions will essentially work in parallel. For example, you might expect the following set:
