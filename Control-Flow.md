@@ -84,7 +84,16 @@ execute if score %x dummy matches ..10 run function datapack:auxiliary
 
 ### Do While
 
-This loop is identical to the while loop, except the condition is not checked the first time the loop body is called.
+This loop is identical to the while loop, except the condition is not checked the first time the loop body is called. You can create this loop either of two ways:
+
+```
+do while x < 10 {
+  ...
+}
+do_while x < 10 {
+  ...
+}
+```
 
 ### (Do) Until
 

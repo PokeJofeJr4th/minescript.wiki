@@ -1,4 +1,4 @@
-The execution context of a command refers to everything that influences the command's effect other than the command itself. This includes who the command is run `as`, the `@s` selector; the location the command is run, which affects `@p` and `~ ~ ~`; and the direction it is facing, which affects `^ ^ ^`.
+The execution context of a command refers to everything that influences the command's effect other than the command itself. This includes who the command is run `as`, the `@s` selector; the location the command is run, which affects things like `@p` and `~ ~ ~`; and the direction it is facing, which affects things like `^ ^ ^`.
 
 ## Anchored
 
@@ -24,6 +24,9 @@ as @a at @s {
 as at @a {
   ...
 }
+as_at @a {
+  ...
+}
 ```
 
 These options simply compile to an execute command. The last two blocks are the same:
@@ -31,6 +34,7 @@ These options simply compile to an execute command. The last two blocks are the 
 ```mcfunction
 execute as @r run ...
 execute at @p run ...
+execute as @a at @s run ...
 execute as @a at @s run ...
 execute as @a at @s run ...
 ```
@@ -43,9 +47,22 @@ Since commands are often meant to be run both `as` and `at` an entity, Minescrip
 facing @p {
   ...
 }
+facing ~ ~ ~1 {
+  ...
+}
 ```
 
-Changes the current rotation (used by angular coordinates `^ ^ ^`) to look towards the entity selected.
+Changes the current rotation to look towards the entity or block selected.
+
+## Positioned
+
+```
+positioned ~ ~ ~1 {
+  ...
+}
+```
+
+Changes the current position to the specified coordinates.
 
 ## Rotated
 
