@@ -29,13 +29,12 @@ With this flag enabled, minescript will print out detailed data on how it interp
 
 Without this flag, minescript writes to `.minecraft/datapacks/<NAMESPACE>`. With this flag, it writes to `.minecraft/saves/<WORLD>/datapacks/<NAMESPACE>`.
 
-> #### Continuous Testing
->
-> Specifying a world means changing your datapack only requires three steps:
->
-> 1. save your changes to the source files
-> 2. run `minescript <PATH> <NAMESPACE> -w <WORLD>` in your computer's command line
-> 3. run `/reload` in minecraft
+#### Hot Reloading
+
+`minescript ... -r`
+`minescript ... --reload`
+
+When you use this flag, minescript will monitor your source files. Whenever they change, it will rebuild your project. If you combine this with the `-w` flag, you can apply your changes in Minecraft with just the `/reload` command.
 
 #### Help
 
