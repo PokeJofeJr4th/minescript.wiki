@@ -121,6 +121,29 @@ do while x in 1..10 {
 
 > The For Loop doesn't make any guarantees about namespace collisions; If the body of your loop, including function calls and inner loops, has any affect on the variable used in the loop, it could disrupt the loop. If you set the variable of the loop to `_`, the compiler will replace it with a hash unique to your loop.
 
+### Switch / Case
+
+For multiple if statements in sequence, it may be more idiomatic to use a switch statement. In the following example, `switch` makes code more readable.
+
+```
+function random_flower_a {
+    @rand flower_type in 0..2
+    if flower_type = 0 { @raw "setblock ~ ~1 ~ dandelion" }
+    if flower_type = 1 { @raw "setblock ~ ~1 ~ poppy" }
+    if flower_type = 2 { @raw "setblock ~ ~1 ~ blue_orchid" }
+}
+
+function random_flower_b {
+  switch @rand 0..2 {
+    case 0 { @raw "setblock ~ ~1 ~ dandelion" }
+    case 1 { @raw "setblock ~ ~1 ~ poppy" }
+    case 2 { @raw "setblock ~ ~1 ~ blue_orchid" }
+  }
+}
+```
+
+These two examples effectively compile to the same code, except the variable name in the second function is obfuscated. Unlike `switch` statements in some other languages, minescript doesn't "short-circuit"
+
 # Other Checks
 
 Not all control flow elements use the boolean check. Some use other formats built into minecraft's `execute` command.

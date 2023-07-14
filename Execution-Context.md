@@ -72,6 +72,12 @@ rotated @p { ... }
 
 Changes the current rotation to match the direction the entity selected is looking.
 
+```
+rotated 0 0 { ... }
+```
+
+Changes the current rotation to the given yaw and pitch. This supports relative coordinates (`~ ~`).
+
 ## Summon
 
 ```
