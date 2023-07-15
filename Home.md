@@ -4,19 +4,15 @@ Minescript is a language built to add features of typical programming into the M
 
 ### Quickstart Guide
 
-Currently, the only way to run minescript is by compiling the rust source code using [cargo](https://doc.rust-lang.org/cargo/getting-started/installation.html). Navigate to the project's root in a terminal and run the following command:
+#### Installing a Binary
 
-```
-cargo run -- <path> <namespace>
-```
+First, download the binary that corresponds to your system from the latest release on the sidebar. Setting up your computer to recognize this as a program to easily run from the terminal varies by operating system. 
 
-`path` is the relative path to your source file relative to the project root. `namespace` is the name of your project. The datapack will be placed in a folder with that name.
+#### Build from Source
 
-If you have a binary, you can use the following syntax instead:
+Another way to run minescript is by compiling the rust source code using [cargo](https://doc.rust-lang.org/cargo/getting-started/installation.html). Then, you can navigate to the project's root and run it with `cargo run -- <arguments>`.
 
-```
-minescript <path> <namespace>
-```
+#### .minecraft
 
 In order to send the datapack to minecraft, Minescript needs to know where the `.minecraft` folder is on your system. For example, on Windows, this is `C:\Users\<your username>\AppData\Roaming\.minecraft`. To avoid entering this path every time you run minescript, you can create a `.env` file in the folder where you run `minescript`.
 
