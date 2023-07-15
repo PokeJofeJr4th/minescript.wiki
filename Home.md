@@ -6,7 +6,7 @@ Minescript is a language built to add features of typical programming into the M
 
 #### Installing a Binary
 
-First, download the binary that corresponds to your system from the latest release on the sidebar. Setting up your computer to recognize this as a program to easily run from the terminal varies by operating system. 
+First, download the binary that corresponds to your system from the latest release on the sidebar. Setting up your computer to recognize this as a program to easily run from the terminal varies by operating system. Alternatively, you can use a terminal to navigate to where you have Minescript downloaded and use a relative path like `./minescript <arguments>` to run it.
 
 #### Build from Source
 
