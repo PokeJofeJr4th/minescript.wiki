@@ -33,7 +33,7 @@ Some operations don't require a syntax element on the right side.
 
 ### Experience
 
-Because experience has a low level of support from Minecraft commands, its uses in Minescript are similarly limited. On the right side, it acts just like a variable except it isn't affected by `><`. On the left side, the only operations that can be applied to it are `+`, `-`, `++`, `--`, and `=`.
+Because experience has a low level of support from Minecraft commands, its uses in Minescript are similarly limited. On the right side, it acts just like a variable except it isn't affected by `><`. On the left side, the only operations that can be applied to it are `+=`, `-=`, `++`, `--`, and `=`.
 
 ### NBT Data
 
