@@ -61,10 +61,15 @@ x *= 1.618
 ```
 
 ```mcfunction
-scoreboard players set % dummy 13
-scoreboard players operation %x dummy *= % dummy
-scoreboard players set % dummy 8
-scoreboard players operation %x dummy /= % dummy
+scoreboard players operation %x dummy *= %const_d dummy
+scoreboard players operation %x dummy /= %const_8 dummy
+```
+
+It also adds this to `load.mcfunction`
+
+```mcfunction
+scoreboard players set %const_d dummy 13
+scoreboard players set %const_8 dummy 8
 ```
 
 This effectively multiplies the value of x by 1.625. The compiler would actually use a maximum denominator of 100, so the optimal fraction would be 144/89, which is 1.61797. Note that you still cannot perform the other operations, like addition, subtraction, and comparison, with floats.
