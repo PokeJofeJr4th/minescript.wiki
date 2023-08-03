@@ -1,4 +1,4 @@
-Macros are a very important feature of Minescript, as they interface with the templates that are used to reduce boilerplate. A macro is invoked with an `@` sign and its name, and takes one syntax element, often an [object](../arrays-and-objects). Each macro does something different, described below.
+Macros are a very important feature of Minescript, as they interface with the templates that are used to reduce boilerplate. A macro is invoked with an `@` sign and its name, and takes one syntax element, often an [object](arrays-and-objects). Each macro does something different, described below.
 
 ## Function
 
