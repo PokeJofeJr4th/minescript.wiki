@@ -14,7 +14,7 @@ function "give/something_unique" {
 }
 ```
 
-These functions compile to a simple `.mcfunction` file. You can call your function later with the `@function` [macro](../macros).
+These functions compile to a simple `.mcfunction` file. You can call your function later with the `@function` [macro](macros).
 
 ```
 @function my_function
@@ -50,7 +50,7 @@ weather clear
 
 > #### Important Note
 >
-> Because of how the `/schedule` command works, asynchronous functions lose all [Execution Context](../Execution-Context) after every `@delay`. You can use tags and scores to try to preserve your desired functionality.
+> Because of how the `/schedule` command works, asynchronous functions lose all [Execution Context](Execution-Context) after every `@delay`. You can use tags and scores to try to preserve your desired functionality.
 
 ### Nested Async Functions
 
