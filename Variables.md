@@ -1,4 +1,4 @@
-One of the most important ergonomic advantages Minescript has over Minecraft commands is its ability to create and use scoreboard variables. Each variable assignment is represented by an [operation](../operations). The left side of the operation is a variable name, described below, and the right side can be a variable name or an integer. Some specific cases described below allow decimal numbers or NBT objects on the right side.
+One of the most important ergonomic advantages Minescript has over Minecraft commands is its ability to create and use scoreboard variables. Each variable assignment is represented by an [operation](operations). The left side of the operation is a variable name, described below, and the right side can be a variable name or an integer. Some specific cases described below allow decimal numbers or NBT objects on the right side.
 
 ### Variable Names
 
