@@ -22,8 +22,8 @@ DOTMINECRAFT="C:\\Users\\<your username>\\AppData\\Roaming\\.minecraft"
 
 ### Important Sections
 
-- [Command Line Syntax](../command-line)
-- [Simple Types](../simple-types)
-- [Variables](../variables)
-- [Arrays and Objects](../arrays-and-objects)
+- [Command Line Syntax](command-line)
+- [Simple Types](simple-types)
+- [Variables](variables)
+- [Arrays and Objects](arrays-and-objects)
 - [Macros](macros)
