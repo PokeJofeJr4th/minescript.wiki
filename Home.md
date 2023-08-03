@@ -26,4 +26,4 @@ DOTMINECRAFT="C:\\Users\\<your username>\\AppData\\Roaming\\.minecraft"
 - [Simple Types](../simple-types)
 - [Variables](../variables)
 - [Arrays and Objects](../arrays-and-objects)
-- [Macros](../macros)
+- [Macros](macros)
