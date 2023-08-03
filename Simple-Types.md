@@ -1,6 +1,6 @@
 ## Text
 
-Minescript treats a sequence of alphanumeric ASCII characters, plus `_`, as an identifier if it cannot be parsed as an integer. Most settings that allow identifiers will also allow strings. A string is enclosed in double quotes (`"`) and allows escaping characters, including double quotes, with a backslash. This does not work on the left side of [[operations]] or [objects](../arrays-and-objects).
+Minescript treats a sequence of alphanumeric ASCII characters, plus `_`, as an identifier if it cannot be parsed as an integer. Most settings that allow identifiers will also allow strings. A string is enclosed in double quotes (`"`) and allows escaping characters, including double quotes, with a backslash. This does not work on the left side of [[operations]] or [objects](arrays-and-objects).
 
 ## Numbers
 
