@@ -12,7 +12,7 @@ One of the most important ergonomic advantages Minescript has over Minecraft com
 
 When using selectors, be aware that Minecraft requires these selectors to only match one entity in most cases.
 
-### Allowed Operations
+### Basic Operations
 
 - `=` -- assign
 - `+=` -- add and assign
@@ -51,6 +51,19 @@ The following cases will coerce the NBT data to an integer:
 @s.Health += 1
 @s:score += @p.Health
 ```
+
+### Storing Results
+
+Sometimes, you want to store the result of a command into a variable. Minescript has two operators that allow you to do so.
+
+- `?=` -- execute store success
+- `:=` -- execute store result
+
+```
+@s:score := { ... }
+```
+
+You can put as many commands as you want in the brackets. This compiles to a simple `execute store result|success` command.
 
 ### Floats
 
@@ -103,6 +116,8 @@ x %= 2
 to multiple commands:
 
 ```mcfunction
-scoreboard players set % dummy 2
-scoreboard players operation %x dummy %= % dummy
+# load
+scoreboard players set %const_2 dummy 2
+# main function
+scoreboard players operation %x dummy %= %const_2 dummy
 ```
