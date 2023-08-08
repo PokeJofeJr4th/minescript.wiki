@@ -19,7 +19,9 @@ Most applications of operations only permit the identifier case. The main applic
 The following list contains the characters used to invoke operations and the cases in which they are used.
 
 - `:` -- [key-value pair](arrays-and-objects)
+- `:=` -- [store result](variables)
 - `::` -- [experience](variables)
+- `?=` -- [store success](variables)
 - `.` -- unused
 - `=` -- [equality check](control-flow), [value assignment](variables)
 - `<` -- less than
