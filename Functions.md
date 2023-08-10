@@ -43,7 +43,7 @@ This will compile to the following two files:
 
 ```mcfunction
 weather rain
-schedule function closure/async_12345 24000 append
+schedule function __internal__/async_12345 24000 append
 ```
 
 `__internal__/async_12345.mcfunction`
