@@ -21,6 +21,10 @@ These functions compile to a simple `.mcfunction` file. You can call your functi
 @function "give/something_unique"
 ```
 
+### Special Functions
+
+If you name your function `__tick__` or `__load__`, Minescript will run it on each tick or whenever your datapack is loaded or reloaded in-game, respectively. Any folder or function with double-underscores is reserved for use by Minescript. Naming any of your objects with double underscores may result in undefined behavior.
+
 ## Asynchronous Functions
 
 Minescript has a low level of support for async functions, but they can still be useful. You can write code as normal, or include the special `delay` macro. This macro only works inside async functions and delays the rest of the function's execution by the specified number of ticks. Currently, you can only use it in the top level. Here's an example:
