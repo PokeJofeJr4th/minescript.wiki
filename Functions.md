@@ -46,7 +46,7 @@ weather rain
 schedule function closure/async_12345 24000 append
 ```
 
-`closure/async_12345.mcfunction`
+`__internal__/async_12345.mcfunction`
 
 ```mcfunction
 weather clear
