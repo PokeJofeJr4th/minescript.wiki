@@ -14,7 +14,7 @@ function "give/something_unique" {
 }
 ```
 
-These functions compile to a simple `.mcfunction` file. You can call your function later with the `@function` [macro](macros).
+These functions compile to a simple `.mcfunction` file. You can call your function later with the `@function` [annotation](annotations).
 
 ```
 @function my_function
@@ -27,7 +27,7 @@ If you name your function `__tick__` or `__load__`, Minescript will run it on ea
 
 ## Asynchronous Functions
 
-Minescript has a low level of support for async functions, but they can still be useful. You can write code as normal, or include the special `delay` macro. This macro only works inside async functions and delays the rest of the function's execution by the specified number of ticks. Currently, you can only use it in the top level. Here's an example:
+Minescript has a low level of support for async functions, but they can still be useful. You can write code as normal, or include the special `delay` annotation. This annotation only works inside async functions and delays the rest of the function's execution by the specified number of ticks. Currently, you can only use it in the top level. Here's an example:
 
 ```
 async rainstorm {

@@ -1,4 +1,4 @@
-Macros are a very important feature of Minescript, as they interface with the templates that are used to reduce boilerplate. A macro is invoked with an `@` sign and its name, and takes one syntax element, often an [object](arrays-and-objects). Each macro does something different, described below.
+annotations are a very important feature of Minescript, as they interface with the templates that are used to reduce boilerplate. A annotation is invoked with an `@` sign and its name, and takes one syntax element, often an [object](arrays-and-objects). Each annotation does something different, described below.
 
 ## Function
 
@@ -6,7 +6,7 @@ Macros are a very important feature of Minescript, as they interface with the te
 @function "give/my_custom_item"
 ```
 
-This macro compiles down to a function call with your project's namespace inserted. The example above would compile to the following command:
+This annotation compiles down to a function call with your project's namespace inserted. The example above would compile to the following command:
 
 ```mcfunction
 function my_datapack:give/my_custom_item
@@ -20,7 +20,7 @@ function my_datapack:give/my_custom_item
 @raw ["function <NAMESPACE>:give/my_custom_item"; "give @s diamond 64"]
 ```
 
-This macro allows you to do anything that's not covered by the rest of the Minescript system. The only way the compiler changes the commands you place into the string or list is by replacing any occurrences of `<NAMESPACE>` with the namespace of your datapack.
+This annotation allows you to do anything that's not covered by the rest of the Minescript system. The only way the compiler changes the commands you place into the string or list is by replacing any occurrences of `<NAMESPACE>` with the namespace of your datapack.
 
 ## Random
 
@@ -29,9 +29,9 @@ This macro allows you to do anything that's not covered by the rest of the Mines
 @rand x in 1
 ```
 
-This macro sets the value of the variable name, `flower_type` and `x` in these examples, to a random value in the range. If given a number instead, it will use a lower range bound of 0.
+This annotation sets the value of the variable name, `flower_type` and `x` in these examples, to a random value in the range. If given a number instead, it will use a lower range bound of 0.
 
-You can also use this macro on the right side of a score operation
+You can also use this annotation on the right side of a score operation
 
 ```
 @s:score += @rand 1..10
@@ -39,7 +39,7 @@ You can also use this macro on the right side of a score operation
 
 > ##### Under the Hood
 >
-> This macro uses Minecraft's loot table system. It creates a table that can give any value in the range, then spawns that loot deep under the world and stores the result in a variable.
+> This annotation uses Minecraft's loot table system. It creates a table that can give any value in the range, then spawns that loot deep under the world and stores the result in a variable.
 
 ## Item
 
@@ -50,7 +50,7 @@ You can also use this macro on the right side of a score operation
 }
 ```
 
-The item macro uses a object with many optional properties. The only two required fields are the base, which is the Minecraft item underlying the custom item, and the name. This version of the item macro only generates a give function, but the optional properties make it more powerful.
+The item annotation uses a object with many optional properties. The only two required fields are the base, which is the Minecraft item underlying the custom item, and the name. This version of the item annotation only generates a give function, but the optional properties make it more powerful.
 
 ### Nbt
 
@@ -124,7 +124,7 @@ recipe: @smithing [chorus_fruit, diamond]
 }
 ```
 
-This macro runs the `hit` commands at the location where the current player's line of sight intersects with any non-air block. Internally, it uses a Marker entity.
+This annotation runs the `hit` commands at the location where the current player's line of sight intersects with any non-air block. Internally, it uses a Marker entity.
 
 ### Max
 
@@ -150,7 +150,7 @@ The command(s) to run when the ray hits something. These commmands will be execu
 
 _alias:_ `playsound`
 
-This macro expands into a `/playsound` command. The following is a minimal implementation:
+This annotation expands into a `/playsound` command. The following is a minimal implementation:
 
 ```
 @sound {
@@ -175,7 +175,7 @@ Just like in the game, `volume`, `pitch`, and `min_volume` (_alias `minvolume`_)
 
 ## Effect
 
-The effect macro simply compiles down to a single command. The macro object format allows for optional values.
+The effect annotation simply compiles down to a single command. The annotation object format allows for optional values.
 
 ```
 @effect {
