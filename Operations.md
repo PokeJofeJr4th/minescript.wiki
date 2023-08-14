@@ -36,3 +36,8 @@ The following list contains the characters used to invoke operations and the cas
 - `%=` -- modulo and assign
 - `><` -- swap values
 - `in` -- [check in range](control-flow)
+- `.=` -- [fixed-point assign](fixed-point-variables)
+- `.+=` -- fixed-point add and assign
+- `.-=` -- fixed-point subtract and assign
+- `.*=` -- fixed-point multiply and assign
+- `./=` -- fixed-point divide and assign

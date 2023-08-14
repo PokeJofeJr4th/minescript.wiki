@@ -87,6 +87,12 @@ scoreboard players set %const_8 dummy 8
 
 This effectively multiplies the value of x by 1.625. The compiler would actually use a maximum denominator of 100, so the optimal fraction would be 144/89, which is 1.61797. Note that you still cannot perform the other operations, like addition, subtraction, and comparison, with floats.
 
+### Fixed-Point Variables
+
+*main page: [Fixed Point Variables](fixed-point-variables)*
+
+Since Minecraft only allows scores to be integers, storing non-whole numbers is tricky. Minescript provides a set of fixed-point operations for this purpose, prefixed with a dot.
+
 ### Under the Hood
 
 Minescript figures out how to represent what you want to do in Minecraft commands so you don't have to think about such unnecessary details. Consider the following minescript:
